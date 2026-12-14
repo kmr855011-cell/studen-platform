@@ -2,7 +2,7 @@ import sys,json,os,re,importlib
 sys.path.insert(0,'/home/user/study-site/build');sys.path.insert(0,'/home/user/study-site/build/content')
 import qfinal
 ROOT='/home/user/study-site'
-OUT=ROOT+'/site/data'
+OUT=ROOT+'/docs/data'
 os.makedirs(OUT+'/json',exist_ok=True)
 cur={c:json.load(open(f'{ROOT}/curriculum/ch{c}.json')) for c in (1,2,3,4)}
 def write(name,obj):
