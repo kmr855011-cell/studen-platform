@@ -1,13 +1,13 @@
 /* pages + router */
 const app=()=>$('#app');
-function setTop(active){const t=$('#top');t.innerHTML='';t.append(h('a',{class:'brand',href:'#/'},'مذاكرة البرمجة والذكاء الاصطناعي'),
+function setTop(active){const t=$('#top');t.innerHTML='';t.append(h('a',{class:'brand',href:'#/'},'📘 مذاكرة البرمجة والذكاء الاصطناعي'),
   ...[['#/','النهارده','home'],['#/chapter/1','ف1','chapter'],['#/chapter/2','ف2','chapter'],['#/chapter/3','ف3','chapter'],['#/chapter/4','ف4','chapter'],['#/qs/ch1','الأسئلة','qs'],['#/mock','اختبار تجريبي','mock'],['#/mine','أسئلتي','mine'],['#/plan','الخطة','plan']].map(([u,n,k])=>{const cm=location.hash.match(/#\/(?:chapter\/|lesson\/|qs\/ch?)(\d)/);const on=k==='chapter'?(active==='chapter'&&cm&&u.endsWith('/'+cm[1])):active===k;return h('a',{class:'nav'+(on?' on':''),href:u},n)}))}
 const lessonOrder=()=>{const rl=readyLessons().map(l=>l.id);let o=(Store.d.settings.order||[]).filter(x=>rl.includes(x));rl.forEach(x=>{if(!o.includes(x))o.push(x)});return o};
 async function loadAllQs(){const o={};for(const l of readyLessons())o[l.id]=await lessonQs(l.id);return o}
 async function masteryMap(){const all=await loadAllQs();const m={};for(const l of readyLessons())m[l.id]=mastery(l.id,all[l.id]);return m}
 function weakPatterns(all){const agg={};for(const qs of Object.values(all))for(const q of qs){const f=frac(q);if(f==null)continue;const a=(agg[q.pattern]=agg[q.pattern]||{s:0,n:0});a.s+=f;a.n++}
   return Object.entries(agg).filter(([k,v])=>v.n>=2).map(([k,v])=>({p:k,m:v.s/v.n,n:v.n})).sort((a,b)=>a.m-b.m).slice(0,3)}
-function masteryBar(m){return h('div',{},h('span',{class:'dot '+mClass(m)}),h('b',{},m==null?'لم تبدأ':mLabel(m)+' '+pct(m)),h('div',{class:'bar'},h('i',{style:`width:${m==null?0:Math.round(m*100)}%;background:${m==null?'var(--m0)':'var(--pri)'}`})))}
+function masteryBar(m){return h('div',{},h('span',{class:'dot '+mClass(m)}),h('b',{},m==null?'لم تبدأ':mLabel(m)+' '+pct(m)),h('div',{class:'bar'},h('i',{style:`width:${m==null?0:Math.round(m*100)}%;background:${m==null?'#d7d2c3':'var(--pri)'}`})))}
 
 /* ---------- HOME ---------- */
 async function pHome(){setTop('home');const el=app();el.innerHTML='';const all=await loadAllQs();const mm=await masteryMap();const order=lessonOrder();

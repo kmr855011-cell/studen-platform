@@ -1,5 +1,5 @@
 /* ui components: question card, concept map, flashcards, timers */
-const REL={leads_to:{c:'var(--rel-flow)',n:'يؤدي إلى'},needs:{c:'var(--rel-flow)',n:'يحتاج/يعتمد على'},supports:{c:'var(--rel-flow)',n:'يدعم'},solves:{c:'var(--rel-flow)',n:'يحل'},part_of:{c:'var(--rel-part)',n:'جزء من'},example_of:{c:'var(--rel-part)',n:'مثال على'},similar:{c:'var(--rel-like)',n:'شبيه'},opposite:{c:'var(--rel-diff)',n:'عكس/مقابل'},contrast:{c:'var(--rel-diff)',n:'يختلف عن'}};
+const REL={leads_to:{c:'#0f6b6e',n:'يؤدي إلى'},needs:{c:'#0f6b6e',n:'يحتاج/يعتمد على'},supports:{c:'#0f6b6e',n:'يدعم'},solves:{c:'#0f6b6e',n:'يحل'},part_of:{c:'#7a5ab0',n:'جزء من'},example_of:{c:'#7a5ab0',n:'مثال على'},similar:{c:'#2f8f4e',n:'شبيه'},opposite:{c:'#c0392b',n:'عكس/مقابل'},contrast:{c:'#c0392b',n:'يختلف عن'}};
 const relGroup=t=>({leads_to:'leads',needs:'leads',supports:'leads',solves:'leads',part_of:'part',example_of:'part',similar:'similar',opposite:'opp',contrast:'opp'}[t]||'leads');
 const GROUPS={leads:'يؤدي إلى',part:'جزء من / مثال',similar:'شبيه',opp:'عكس / يختلف'};
 const pgChip=p=>p?h('span',{class:'chip pg'},'ص'+p):null;
@@ -47,10 +47,10 @@ function conceptMap(L){
   const info=h('div',{class:'card'},'اضغط على أي مفهوم لتشوف تعريفه.');
   function drawEdges(){eg.innerHTML='';if(hidden)return;L.relations.forEach(r=>{const a=pos[r.from],b=pos[r.to];if(!a||!b||r.from===r.to)return;const t=REL[r.type]||REL.leads_to;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;const sx=a.x+dx/d*52,sy=a.y+dy/d*22*(Math.abs(dy)>Math.abs(dx)?1.6:0.5),ex=b.x-dx/d*56,ey=b.y-dy/d*(Math.abs(dy)>Math.abs(dx)?34:20);
     const mx=(a.x+b.x)/2-dy*.08,my=(a.y+b.y)/2+dx*.08;const p=mk('path',{d:`M${sx} ${sy} Q${mx} ${my} ${ex} ${ey}`,stroke:t.c,'stroke-width':2,fill:'none','stroke-dasharray':relGroup(r.type)==='opp'?'6 4':relGroup(r.type)==='similar'?'2 3':'',...(relGroup(r.type)==='opp'||relGroup(r.type)==='similar'?{'marker-start':`url(#ar-${r.type})`}:{}),'marker-end':`url(#ar-${r.type})`});eg.append(p);
-    const lab=r.label.length>26?r.label.slice(0,25)+'…':r.label;const tx=mk('text',{x:mx,y:my-3,'font-size':12,fill:t.c,'text-anchor':'middle',stroke:'var(--card)','stroke-width':3,'paint-order':'stroke'});tx.textContent=lab;eg.append(tx)})}
+    const lab=r.label.length>26?r.label.slice(0,25)+'…':r.label;const tx=mk('text',{x:mx,y:my-3,'font-size':12,fill:t.c,'text-anchor':'middle',stroke:'#fff','stroke-width':3,'paint-order':'stroke'});tx.textContent=lab;eg.append(tx)})}
   L.concepts.forEach(c=>{const p=pos[c.id];const g=mk('g',{style:'cursor:pointer'});const nm=c.name.length>26?c.name.slice(0,25)+'…':c.name;const w=Math.max(96,Math.min(190,nm.length*9+24));
-    const conf=(Store.d.concConf[L.id]||{})[c.id];g.append(mk('rect',{x:p.x-w/2,y:p.y-20,width:w,height:40,rx:12,fill:conf?'var(--bad-bg)':'var(--soft)',stroke:conf?'var(--bad-line)':'var(--pri)','stroke-width':2}));
-    const t=mk('text',{x:p.x,y:p.y+5,'font-size':15,'text-anchor':'middle',fill:'var(--text)','font-weight':600});t.textContent=nm;g.append(t);
+    const conf=(Store.d.concConf[L.id]||{})[c.id];g.append(mk('rect',{x:p.x-w/2,y:p.y-20,width:w,height:40,rx:12,fill:conf?'#fdeceb':'#eaf3f2',stroke:conf?'#c0392b':'#0f6b6e','stroke-width':2}));
+    const t=mk('text',{x:p.x,y:p.y+5,'font-size':15,'text-anchor':'middle',fill:'#1f2a2e','font-weight':600});t.textContent=nm;g.append(t);
     g.addEventListener('click',()=>{info.innerHTML='';const cc=(Store.d.concConf[L.id]=Store.d.concConf[L.id]||{});info.append(h('h3',{},c.name,' ',pgChip(c.page)),h('p',{},c.def),h('button',{class:'btn sec sm',onclick:()=>{if(cc[c.id])delete cc[c.id];else cc[c.id]=1;Store.save();wrap.replaceWith(conceptMap(L))}},cc[c.id]?'✓ مش واضح عندي (إلغاء)':'😵 اتلخبطت في المفهوم ده'))});ng.append(g)});
   drawEdges();
   const leg=h('div',{class:'legend small'},...Object.entries(GROUPS).map(([k,v])=>h('span',{},({leads:'←',part:'◆',similar:'≈',opp:'⇄'})[k]+' '+v)));
