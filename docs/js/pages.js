@@ -1,7 +1,7 @@
 /* pages + router */
 const app=()=>$('#app');
 function setTop(active){const t=$('#top');t.innerHTML='';t.append(h('a',{class:'brand',href:'#/'},'📘 مذاكرة البرمجة والذكاء الاصطناعي'),
-  ...[['#/','النهارده','home'],['#/chapter/1','الفصل 1','chapter'],['#/qs/ch1','الأسئلة','qs'],['#/mock','اختبار تجريبي','mock'],['#/mine','أسئلتي','mine'],['#/plan','الخطة','plan']].map(([u,n,k])=>h('a',{class:'nav'+(active===k?' on':''),href:u},n)))}
+  ...[['#/','النهارده','home'],['#/chapter/1','ف1','chapter'],['#/chapter/2','ف2','chapter'],['#/chapter/3','ف3','chapter'],['#/chapter/4','ف4','chapter'],['#/qs/ch1','الأسئلة','qs'],['#/mock','اختبار تجريبي','mock'],['#/mine','أسئلتي','mine'],['#/plan','الخطة','plan']].map(([u,n,k])=>{const cm=location.hash.match(/#\/(?:chapter\/|lesson\/|qs\/ch?)(\d)/);const on=k==='chapter'?(active==='chapter'&&cm&&u.endsWith('/'+cm[1])):active===k;return h('a',{class:'nav'+(on?' on':''),href:u},n)}))}
 const lessonOrder=()=>{const rl=readyLessons().map(l=>l.id);let o=(Store.d.settings.order||[]).filter(x=>rl.includes(x));rl.forEach(x=>{if(!o.includes(x))o.push(x)});return o};
 async function loadAllQs(){const o={};for(const l of readyLessons())o[l.id]=await lessonQs(l.id);return o}
 async function masteryMap(){const all=await loadAllQs();const m={};for(const l of readyLessons())m[l.id]=mastery(l.id,all[l.id]);return m}
@@ -23,7 +23,7 @@ async function pHome(){setTop('home');const el=app();el.innerHTML='';const all=a
   const wp=weakPatterns(all);
   el.append(h('h2',{},'📊 لوحة التقدّم (بالنتيجة مش بالساعات)'),h('div',{class:'grid'},...order.map(id=>{const l=lessonMeta(id);const hard=Store.d.settings.hard[id];return h('a',{class:'card',href:'#/lesson/'+id,style:'color:inherit;text-decoration:none'},h('b',{},id+' '+l.title),hard&&h('span',{class:'chip'},'🔥 صعب'),masteryBar(mm[id]))})));
   el.append(h('div',{class:'card'},h('b',{},'أضعف 3 أنماط أسئلة عندك'),wp.length?h('ol',{},...wp.map(w=>h('li',{},w.p+' — '+pct(w.m)+' (من '+w.n+' محاولة)'))):h('div',{class:'mut small'},'لسه مفيش بيانات كفاية — حل شوية أسئلة وهتظهر هنا.')));
-  el.append(h('div',{class:'card'},h('b',{},'روابط سريعة'),h('div',{class:'row'},h('a',{class:'btn sec sm',href:'#/chapter/1'},'الفصل 1'),h('a',{class:'btn sec sm',href:'#/qs/ch1'},'أسئلة الفصل'),h('a',{class:'btn sec sm',href:'#/mock'},'اختبار تجريبي'),h('a',{class:'btn sec sm',href:'#/mine'},'أسئلتي'),h('a',{class:'btn sec sm',href:'#/plan'},'الخطة والجدول'))));
+  el.append(h('div',{class:'card'},h('b',{},'روابط سريعة'),h('div',{class:'row'},...[1,2,3,4].map(n=>h('a',{class:'btn sec sm',href:'#/chapter/'+n},'الفصل '+n)),...[1,2,3,4].map(n=>h('a',{class:'btn sec sm',href:'#/qs/ch'+n},'أسئلة ف'+n)),h('a',{class:'btn sec sm',href:'#/mock'},'اختبار تجريبي'),h('a',{class:'btn sec sm',href:'#/mine'},'أسئلتي'),h('a',{class:'btn sec sm',href:'#/plan'},'الخطة والجدول'))));
   el.append(h('div',{class:'small mut'},'الفصول 2-4 هتتضاف بعد مراجعتك للفصل الأول.'))}
 
 /* ---------- CHAPTER ---------- */

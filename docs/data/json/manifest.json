@@ -36,25 +36,25 @@
    "id": 2,
    "title": "الأمن السيبراني",
    "pages": "31-49",
-   "ready": false,
+   "ready": true,
    "lessons": [
     {
      "id": "2-1",
      "title": "تقنيات التشفير والمصادقة",
      "pages": "31-37",
-     "ready": false
+     "ready": true
     },
     {
      "id": "2-2",
      "title": "تصميم أمان الشبكات",
      "pages": "38-43",
-     "ready": false
+     "ready": true
     },
     {
      "id": "2-3",
      "title": "الاستجابة للحوادث وإدارة المخاطر",
      "pages": "44-49",
-     "ready": false
+     "ready": true
     }
    ]
   },
@@ -62,25 +62,25 @@
    "id": 3,
    "title": "تطبيقات الويب",
    "pages": "50-67",
-   "ready": false,
+   "ready": true,
    "lessons": [
     {
      "id": "3-1",
      "title": "البنية العامة لتطبيقات الويب",
      "pages": "50-55",
-     "ready": false
+     "ready": true
     },
     {
      "id": "3-2",
      "title": "طرق اتصال تطبيقات الويب",
      "pages": "56-61",
-     "ready": false
+     "ready": true
     },
     {
      "id": "3-3",
      "title": "أساسيات تقنية الواجهة الأمامية",
      "pages": "62-67",
-     "ready": false
+     "ready": true
     }
    ]
   },
@@ -88,31 +88,31 @@
    "id": 4,
    "title": "تصميم الويب والوسائط",
    "pages": "68-92",
-   "ready": false,
+   "ready": true,
    "lessons": [
     {
      "id": "4-1",
      "title": "أنواع الوسائط وخصائصها",
      "pages": "68-73",
-     "ready": false
+     "ready": true
     },
     {
      "id": "4-2",
      "title": "تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية",
      "pages": "74-80",
-     "ready": false
+     "ready": true
     },
     {
      "id": "4-3",
      "title": "طرق تقييم المواقع الإلكترونية",
      "pages": "81-86",
-     "ready": false
+     "ready": true
     },
     {
      "id": "4-4",
      "title": "عملية التحسين التكراري للمواقع الإلكترونية",
      "pages": "87-92",
-     "ready": false
+     "ready": true
     }
    ]
   }
