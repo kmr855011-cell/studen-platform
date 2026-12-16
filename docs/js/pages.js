@@ -1,7 +1,7 @@
 /* pages + router */
 const app=()=>$('#app');
 function setTop(active){const t=$('#top');t.innerHTML='';t.append(h('a',{class:'brand',href:'#/'},'📘 مذاكرة البرمجة والذكاء الاصطناعي'),
-  ...[['#/','النهارده','home'],['#/chapter/1','ف1','chapter'],['#/chapter/2','ف2','chapter'],['#/chapter/3','ف3','chapter'],['#/chapter/4','ف4','chapter'],['#/qs/ch1','الأسئلة','qs'],['#/mock','اختبار تجريبي','mock'],['#/mine','أسئلتي','mine'],['#/plan','الخطة','plan']].map(([u,n,k])=>{const cm=location.hash.match(/#\/(?:chapter\/|lesson\/|qs\/ch?)(\d)/);const on=k==='chapter'?(active==='chapter'&&cm&&u.endsWith('/'+cm[1])):active===k;return h('a',{class:'nav'+(on?' on':''),href:u},n)}))}
+  h('nav',{class:'navs'},...[['#/','النهارده','home'],['#/chapter/1','ف1','chapter'],['#/chapter/2','ف2','chapter'],['#/chapter/3','ف3','chapter'],['#/chapter/4','ف4','chapter'],['#/qs/ch1','الأسئلة','qs'],['#/mock','اختبار تجريبي','mock'],['#/mine','أسئلتي','mine'],['#/plan','الخطة','plan']].map(([u,n,k])=>{const cm=location.hash.match(/#\/(?:chapter\/|lesson\/|qs\/ch?)(\d)/);const on=k==='chapter'?(active==='chapter'&&cm&&u.endsWith('/'+cm[1])):active===k;return h('a',{class:'nav'+(on?' on':''),href:u},n)})))}
 const lessonOrder=()=>{const rl=readyLessons().map(l=>l.id);let o=(Store.d.settings.order||[]).filter(x=>rl.includes(x));rl.forEach(x=>{if(!o.includes(x))o.push(x)});return o};
 async function loadAllQs(){const o={};for(const l of readyLessons())o[l.id]=await lessonQs(l.id);return o}
 async function masteryMap(){const all=await loadAllQs();const m={};for(const l of readyLessons())m[l.id]=mastery(l.id,all[l.id]);return m}

@@ -67,3 +67,12 @@ table.t{border-collapse:collapse;width:100%;font-size:16px}table.t th,table.t td
 @media (max-width:560px){body{font-size:17px}h1{font-size:24px}main{padding:10px 10px 80px}.timer{font-size:48px}}
 
 .mapwrap{overflow-x:auto}svg.map{min-width:760px}
+
+.navs{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:10px}
+@media (max-width:560px){
+ header.top .brand{flex:0 0 100%;font-size:17px}
+ .navs{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ .navs::-webkit-scrollbar{display:none}
+ header.top a.nav{white-space:nowrap;flex:none;padding:4px 9px}
+}
