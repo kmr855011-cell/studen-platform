@@ -1,7 +1,11 @@
 /* pages + router */
 const app=()=>$('#app');
-function setTop(active){const t=$('#top');t.innerHTML='';t.append(h('a',{class:'brand',href:'#/'},'📘 مذاكرة البرمجة والذكاء الاصطناعي'),
-  h('nav',{class:'navs'},...[['#/','النهارده','home'],['#/chapter/1','ف1','chapter'],['#/chapter/2','ف2','chapter'],['#/chapter/3','ف3','chapter'],['#/chapter/4','ف4','chapter'],['#/qs/ch1','الأسئلة','qs'],['#/mock','اختبار تجريبي','mock'],['#/mine','أسئلتي','mine'],['#/plan','الخطة','plan']].map(([u,n,k])=>{const cm=location.hash.match(/#\/(?:chapter\/|lesson\/|qs\/ch?)(\d)/);const on=k==='chapter'?(active==='chapter'&&cm&&u.endsWith('/'+cm[1])):active===k;return h('a',{class:'nav'+(on?' on':''),href:u},n)})))}
+function setTop(active){const t=$('#top');t.innerHTML='';const cm=location.hash.match(/#\/(?:chapter\/|lesson\/|qs\/ch?)(\d)/);
+  const lk=(u,n,on,cls)=>h('a',{class:'nav'+(cls?' '+cls:'')+(on?' on':''),href:u,...(on?{'aria-current':'page'}:{})},n);
+  const chs=h('div',{class:'chgroup',role:'group','aria-label':'الفصول'},h('span',{class:'chlabel'},'الفصول'),...[1,2,3,4].map(n=>lk('#/chapter/'+n,String(n),active==='chapter'&&cm&&cm[1]==String(n),'chn')));
+  t.append(h('a',{class:'brand',href:'#/'},'📘 مذاكرة البرمجة والذكاء الاصطناعي'),
+   h('nav',{class:'navs','aria-label':'التنقل الرئيسي'},lk('#/','النهارده',active==='home'),chs,lk('#/qs/ch1','الأسئلة',active==='qs'),lk('#/mock','اختبار تجريبي',active==='mock'),lk('#/mine','أسئلتي',active==='mine'),lk('#/plan','الخطة',active==='plan')));
+  const on=t.querySelector('a.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'nearest',block:'nearest'})}
 const lessonOrder=()=>{const rl=readyLessons().map(l=>l.id);let o=(Store.d.settings.order||[]).filter(x=>rl.includes(x));rl.forEach(x=>{if(!o.includes(x))o.push(x)});return o};
 async function loadAllQs(){const o={};for(const l of readyLessons())o[l.id]=await lessonQs(l.id);return o}
 async function masteryMap(){const all=await loadAllQs();const m={};for(const l of readyLessons())m[l.id]=mastery(l.id,all[l.id]);return m}

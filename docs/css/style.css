@@ -76,3 +76,21 @@ table.t{border-collapse:collapse;width:100%;font-size:16px}table.t th,table.t td
  .navs::-webkit-scrollbar{display:none}
  header.top a.nav{white-space:nowrap;flex:none;padding:4px 9px}
 }
+
+/* navbar v2 */
+header.top{padding:6px 14px;gap:8px}
+.navs{align-items:center;gap:4px}
+header.top a.nav{min-height:40px;display:inline-flex;align-items:center;padding:4px 12px;border-radius:10px;font-size:15px;position:relative}
+header.top a.nav.on{background:#fff;color:var(--pri2);font-weight:600}
+header.top a.nav.on:hover{background:#fff}
+header.top a.nav:focus-visible,header.top .brand:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.chgroup{display:inline-flex;align-items:center;gap:2px;background:rgba(255,255,255,.12);border-radius:12px;padding:2px 4px 2px 6px;margin:0 4px}
+.chlabel{font-size:13px;color:#cfe6e4;padding:0 6px}
+header.top a.nav.chn{min-width:36px;justify-content:center;padding:4px 8px;border-radius:8px}
+@media (max-width:560px){
+ header.top{padding:6px 10px}
+ .navs{-webkit-mask-image:linear-gradient(to left,#000 88%,transparent);mask-image:linear-gradient(to left,#000 88%,transparent);padding-inline:2px}
+ .chlabel{display:none}
+ .chgroup{padding:2px;margin:0 2px}
+ header.top a.nav{min-height:44px}
+}
